@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Merger</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <h1>PDF Merger</h1>
+            <div class="file-counter">
+                <span id="fileCount">0 files</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="dropzone" id="dropZone">
+                <input type="file" id="pdfInput" multiple accept="application/pdf" />
+                <div class="dropzone-content">
+                    <svg width="50" height="50" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M14,2L20,8V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V4A2,2 0 0,1 6,2H14M18,20V9H13V4H6V20H18M12,12L16,16H13.5V19H10.5V16H8L12,12Z"/>
+                    </svg>
+                    <p>Drop PDF files here or click to select</p>
+                </div>
+            </div>
+
+            <div class="file-list-container">
+                <div class="file-list-header">
+                    <h2>Selected Files</h2>
+                    <div class="list-controls">
+                        <button id="moveUpBtn" class="icon-button" title="Move Up">⬆️</button>
+                        <button id="moveDownBtn" class="icon-button" title="Move Down">⬇️</button>
+                        <button id="removeBtn" class="icon-button" title="Remove Selected">🗑️</button>
+                        <button id="clearBtn" class="icon-button" title="Clear All">✖️</button>
+                    </div>
+                </div>
+                <div id="fileList" class="file-list"></div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="mergeBtn" class="primary-button">Merge PDFs</button>
+                <a id="downloadLink" class="primary-button" style="display:none;" download="merged.pdf">Download</a>
+                <button id="resetBtn" class="secondary-button">Reset</button>
+            </div>
+
+            <div id="status" class="status-message"></div>
+
+            <div id="previewSection" class="preview-section" style="display:none;">
+                <div class="preview-header">
+                    <h2>Preview</h2>
+                    <div class="preview-controls">
+                        <button id="prevPageBtn" class="nav-button">Previous</button>
+                        <div class="page-nav">
+                            <input type="number" id="pageInput" min="1" value="1">
+                            <span id="pageCount">/ 1</span>
+                        </div>
+                        <button id="nextPageBtn" class="nav-button">Next</button>
+                        <button id="zoomOutBtn" class="nav-button">-</button>
+                        <button id="zoomInBtn" class="nav-button">+</button>
+                        <button id="fitWidthBtn" class="nav-button">Fit</button>
+                    </div>
+                </div>
+                
+                <div id="thumbs" class="thumbnails"></div>
+                <div class="preview-container">
+                    <canvas id="pdfPreview"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+    <script src="script.js"></script>
+</body>
+</html>
